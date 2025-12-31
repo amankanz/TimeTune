@@ -3,9 +3,9 @@ import requests
 import re
 
 
-# year = input("Which year do you want to travel to?\n"
-#              "Type the date in this format YYY-MM-DD: ")
-year = "2010-12-30"
+year = input("Which year do you want to travel to?\n"
+             "Type the date in this format YYY-MM-DD: ")
+# year = "2010-12-30"
 # print(year)
 
 billboard_url = "https://www.billboard.com/charts/hot-100/" + year
@@ -17,33 +17,9 @@ header = {
 
 response = requests.get(url=billboard_url, headers=header)
 soup = BeautifulSoup(response.text, "html.parser")
-# print(soup.prettify())
-
-# with open("TimeTune.txt", mode="w") as file:
-#     file.write(soup.prettify())
-
 songs = [song.get_text().strip() for song in soup.select("li ul li h3")]
-# song_artists = [artist.get_text().strip() for artist in soup.select("li ul li span a")]
-# song_artists = [
-#     " & ".join(a.get_text(strip=True) for a in span.select("a"))
-#     for span in soup.select("li ul li span")
-#     if span.select("a")
-# ]
 
 song_artists = []
-
-# for span in soup.select("li ul li span"):
-#     links = span.select("a")
-#
-#     if links:
-#         # Case 1: multiple <a> tags (features, collabs)
-#         artist = " & ".join(a.get_text(strip=True) for a in links)
-#     else:
-#         # Case 2: plain text inside span
-#         artist = span.get_text(strip=True)
-#
-#     if artist:  # remove empty strings
-#         song_artists.append(artist)
 
 UNWANTED = {"LW", "PEAK", "WEEKS"}
 
