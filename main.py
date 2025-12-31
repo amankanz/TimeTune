@@ -71,14 +71,6 @@ for span in soup.select("li ul li span"):
 print(songs)
 print(song_artists)
 
-# with open("TimeTune.txt", mode="w") as file:
-#     for song in songs:
-#         for artist in song_artists:
-#             file.write(f"{songs.index(song)}) {song} by {artist}\n")
-
-# with open("TimeTune.txt", mode="w") as file:
-#     for song, artist in zip(songs, song_artists):
-#         file.write(f"{songs.index(song)}) {song} by {artist}\n")
 
 with open("TimeTune.txt", mode="w", encoding="utf-8") as file:
     file.write(f"BILLBOARD HOT 100 - {year}\n\n")
